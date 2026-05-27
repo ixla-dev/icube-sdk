@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="iCube.Samples.PrintCard/iCube.Samples.PrintCard.csproj" />
+  <Project Path="iCube.SDK.Cli/iCube.SDK.Cli.csproj" />
+  <Project Path="iCube.SDK.Client/iCube.SDK.Client.csproj" />
+  <Project Path="iCube.SDK.Models/iCube.SDK.Models.csproj" />
+</Solution>
