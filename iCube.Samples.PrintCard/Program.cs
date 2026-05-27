@@ -28,7 +28,7 @@ public class Program
         // already configured for you
         var frontAlignmentResult = await api.PerformAutoPosition("FRONT_ALIGNMENT_SETTINGS");
         
-        // mark one of the preloaded layouts, 2nd and 3rd parameters 
+        // mark one of the preloaded layouts, 2nd and 3rd parameters are the alignment offsets
         await api.MarkLayoutAsync("FRONT", frontAlignmentResult.XOffset, frontAlignmentResult.YOffset);
         
         await api.MoveCard(MoveCardSource.Laser, MoveCardDestination.FlipOver);
@@ -40,7 +40,7 @@ public class Program
         var rearAlignmentResult = await api.PerformAutoPosition("REAR_ALIGNMENT_SETTINGS");
         await api.MarkLayoutAsync("REAR", rearAlignmentResult.XOffset, rearAlignmentResult.YOffset);
 
-        //
+        // eject the card
         await api.MoveCard(MoveCardSource.Laser, MoveCardDestination.Exit);
     }
 }
