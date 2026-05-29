@@ -1,4 +1,5 @@
 ﻿using iCube.SDK.Client;
+using iCube.SDK.Models.Commands.Interface.Model;
 using iCube.SDK.Models.Commands.Transport;
 
 namespace iCube.Samples.PrintCard;
@@ -29,7 +30,17 @@ public class Program
         var frontAlignmentResult = await api.PerformAutoPosition("FRONT_ALIGNMENT_SETTINGS");
         
         // mark one of the preloaded layouts, 2nd and 3rd parameters are the alignment offsets
+
+        await api.UpdateDocumentAsync(
+            new List<Entity>() {
+                new UpdateTextEntity("SOME_TEXT_ENTITY_NAME", "NEW VALUE"),
+                new UpdateBarcodeEntity("SOME_BARCODE_ENTITY_NAME", "BARCODE/QRCode data"),
+                new UpdateImageEntity("IMAGE_ENTITY_NAME", await File.ReadAllBytesAsync("SOME_IMAGE_PATH"))
+            }
+        );
         await api.MarkLayoutAsync("FRONT", frontAlignmentResult.XOffset, frontAlignmentResult.YOffset);
+        
+        
         
         await api.MoveCard(MoveCardSource.Laser, MoveCardDestination.FlipOver);
         await api.FlipCard(FlipOverPositions.Rear);

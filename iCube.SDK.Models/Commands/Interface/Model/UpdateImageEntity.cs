@@ -2,7 +2,7 @@
 
 namespace iCube.SDK.Models.Commands.Interface.Model;
 
-public class ImageEntity : Entity
+public class UpdateImageEntity : Entity
 {
     public byte[] Image { get; set; }
     public override void Serialize(XmlWriter writer)
@@ -13,10 +13,10 @@ public class ImageEntity : Entity
         writer.WriteEndElement();
     }
 
-    public ImageEntity()
+    public UpdateImageEntity()
     {
     }
-    public ImageEntity(string name, byte[] imageData) : this()
+    public UpdateImageEntity(string name, byte[] imageData) : this()
     {
         Name = name;
         Image = imageData;
